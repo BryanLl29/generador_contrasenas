@@ -1,0 +1,57 @@
+import secrets
+import string
+
+def generar_contrasena(longitud, usar_mayus, usar_numeros, usar_simbolos):
+    # Siempre incluimos letras minúsculas como base
+    caracteres = string.ascii_lowercase
+    
+    # Estructuras lógicas (condicionales) para agregar tipos de caracteres
+    if usar_mayus:
+        caracteres += string.ascii_uppercase
+    if usar_numeros:
+        caracteres += string.digits
+    if usar_simbolos:
+        caracteres += string.punctuation
+
+    contrasena = ""
+    # Estructura repetitiva (bucle) para construir la contraseña carácter por carácter
+    for _ in range(longitud):
+        # secrets.choice es más seguro que random.choice para contraseñas
+        contrasena += secrets.choice(caracteres)
+        
+    return contrasena
+
+def main():
+    print("--- GENERADOR SEGURO DE CONTRASEÑAS ---")
+    
+    # Bucle infinito para permitir generar varias contraseñas hasta que el usuario salga
+    while True:
+        try:
+            longitud = int(input("\nIngresa la longitud de la contraseña (mínimo 8): "))
+            
+            # Condicional de validación de seguridad
+            if longitud < 8:
+                print("Error: Por seguridad, la contraseña debe tener al menos 8 caracteres.")
+                continue
+                
+            # Configuración de preferencias del usuario
+            mayus = input("¿Incluir mayúsculas? (s/n): ").lower() == 's'
+            numeros = input("¿Incluir números? (s/n): ").lower() == 's'
+            simbolos = input("¿Incluir símbolos especiales? (s/n): ").lower() == 's'
+            
+            resultado = generar_contrasena(longitud, mayus, numeros, simbolos)
+            print(f"\nTu contraseña segura es: {resultado}")
+            
+        except ValueError:
+            print("Error: Por favor, ingresa un número válido para la longitud.")
+            continue
+
+        # Condicional para decidir si repetir el bucle principal
+        otra = input("\n¿Deseas generar otra contraseña? (s/n): ").lower()
+        if otra != 's':
+            print("¡Gracias por usar el generador! Saliendo...")
+            break
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    main()
